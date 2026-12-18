@@ -4,6 +4,11 @@ Pick a field once and Chrome puts the cursor there whenever you open that page. 
 
 **[Download Input Focus v1.3.0 for Chrome](https://github.com/peterbenoit/InputFocus/releases/download/v1.3.0/InputFocus-v1.3.0.zip)** · [All releases](https://github.com/peterbenoit/InputFocus/releases)
 
+<p>
+  <img src="docs/images/field-picker.png" width="58%" alt="The field picker highlights the Search issues box and shows its selector, #issue-search.">
+  <img src="docs/images/popup.png" width="39.4%" alt="The Input Focus popup shows the saved #issue-search field, a 200 ms delay, and controls to edit, delete or replace it.">
+</p>
+
 ## Install in Chrome
 
 1. Download the ZIP above and extract it into a folder you’ll keep, such as `Documents/InputFocus`.
