@@ -1,14 +1,34 @@
-# Input Focus
+# <img src="icons/focus-48.png" width="32" alt=""> Input Focus
 
-Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked**, and select this folder. Refresh any tabs that were open during installation. Pin Input Focus from Chrome’s Extensions menu for quick access.
+Pick a field once and Chrome puts the cursor there whenever you open that page. For example, choose the search box on your issue tracker and you can start typing as soon as it loads.
 
-Open the extension on a web page and choose **Pick a field**. Hover to highlight the field and click to save. You can also use Tab and Enter. Escape cancels. Picking again replaces that page’s selection.
+**[Download Input Focus v1.3.0 for Chrome](https://github.com/peterbenoit/InputFocus/releases/download/v1.3.0/InputFocus-v1.3.0.zip)** · [All releases](https://github.com/peterbenoit/InputFocus/releases)
 
-Use **Edit** to change the selector or delay (0–10,000 ms). Use **Delete** twice to confirm removal. Reload the page to test changes.
+## Install in Chrome
 
-The extension runs on HTTP and HTTPS pages to check for a saved rule. It stores the page origin and path, field selector, delay, and any frame location and shadow host selectors in Chrome’s local extension storage. It doesn’t record typed values or send data anywhere. Query strings and fragments are ignored. Different paths, including trailing slashes, have separate rules.
+1. Download the ZIP above and extract it into a folder you’ll keep, such as `Documents/InputFocus`.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
+4. Refresh any pages you already had open. For quick access, pin **Input Focus** from Chrome’s Extensions menu.
 
-Focus starts 200 ms after DOMContentLoaded by default. The selector must match exactly one eligible field. The extension retries for up to eight seconds for late fields and stops on pointer down, key press or wheel input.
+To update, extract the new ZIP over the files in the same folder, click **Reload** on the extension at `chrome://extensions`, then refresh your tabs. Keep the folder in place so Chrome can continue loading it.
+
+## Pick a field
+
+Open the extension on the page you want to customize and click **Pick a field**. Hover to highlight a field, then click to save it. You can also use **Tab** and **Enter**. Press **Esc** to cancel.
+
+Reload the page to try it. The default delay is 200 ms. If the field appears late, Input Focus keeps looking for up to eight seconds. Clicking, typing or scrolling with the mouse wheel stops the pending focus attempt.
+
+- **Pick a different field** replaces the current selection.
+- **Edit** (pencil) changes the CSS selector or delay from 0 to 10,000 ms. The selector must match exactly one eligible field.
+- **Delete** (trash) asks you to confirm before removing a rule.
+- **Other saved pages** lets you manage rules without visiting each page.
+
+## Page matching and privacy
+
+Each rule applies to one site and path. For example, `/search?q=one` and `/search?q=two` share a rule. Query strings and fragments are ignored. A trailing slash makes `/search/` a separate path.
+
+Input Focus runs on HTTP and HTTPS pages and their frames to check for saved rules. Chrome stores the page address, selectors, delay and frame identifiers locally. The extension doesn’t record what you type or send your rules to a server.
 
 ## Frames and shadow DOM
 
